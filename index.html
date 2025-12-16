@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Lab - Student Register</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f2f6fb;
+      color: #333;
+    }
+    header {
+      background: #004a99;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto 80px;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #004a99;
+      margin-bottom: 20px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #004a99;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #003366;
+    }
+    footer {
+      background: #004a99;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>College Computer Lab</h1>
+  <p>Student Register</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Student Entry Form</h2>
+
+    <form id="studentForm">
+      <label>Student Name</label>
+      <input type="text" name="name" placeholder="Enter student name" required>
+
+      <label>Register Number</label>
+      <input type="text" name="regno" placeholder="Enter register number" required>
+
+      <label>Department</label>
+      <input type="text" name="dept" placeholder="Enter department" required>
+
+      <label>Year</label>
+      <select name="year" required>
+        <option value="">Select Year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+      </select>
+
+      <label>Date</label>
+      <input type="date" name="date" required>
+
+      <label>In Time</label>
+      <input type="time" name="intime" required>
+
+      <label>Out Time</label>
+      <input type="time" name="outtime">
+
+      <button type="submit">Save</button>
+    </form>
+
+    <p id="msg"></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 College Computer Lab</p>
+</footer>
+
+<script>
+const form = document.getElementById('studentForm');
+const msg = document.getElementById('msg');
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const data = new FormData(form);
+
+  fetch('PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE', {
+    method: 'POST',
+    body: data
+  })
+  .then(res => res.text())
+  .then(() => {
+    msg.innerHTML = 'Data saved successfully';
+    msg.style.color = 'green';
+    form.reset();
+  })
+  .catch(() => {
+    msg.innerHTML = 'Error saving data';
+    msg.style.color = 'red';
+  });
+});
+</script>
+</body>
+</html>
